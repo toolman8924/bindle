@@ -1,0 +1,12 @@
+#!/bin/bash
+
+
+if [ $1 == 'container' ] && [ $2 == 'ls' ]; then
+    for ARG in $@; do
+        if [ $ARG == '--format' ]; then
+            echo -e "$(podman ps "${@:3}")"
+            exit $?
+        fi
+    done
+fi
+podman $@

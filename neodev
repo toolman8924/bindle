@@ -1,0 +1,16 @@
+#!/bin/bash
+
+if [ $# -ge 1 ]; then
+    PWD=$(realpath $1)
+else
+    PWD=$(pwd)
+fi
+devcontainer up 1>/dev/null || exit 1
+DIR=$(dirname $PWD)
+BASE=$(basename $PWD)
+devcontainer exec  "mkdir -p $DIR " &&\
+    devcontainer exec "ln -sfn /workspaces/$BASE $DIR"
+
+
+ln -sfn $PWD /workspaces/
+nvim $PWD
