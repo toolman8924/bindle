@@ -2,7 +2,6 @@
 
 shopt -s expand_aliases
 if [ -f "$HOME/.bash_aliases" ]; then
-    echo "sourcing .bash_aliases"
     source "$HOME/.bash_aliases"
 fi
 
